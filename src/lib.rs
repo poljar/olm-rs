@@ -162,7 +162,7 @@ impl Drop for ByteBuf {
     fn drop(&mut self) {
         // Should ideally use the safe <*mut [T]>::len(), but that is unstable.
         // https://github.com/rust-lang/rust/issues/71146
-        let size = unsafe { (*self.0).len() };
+        let size = unsafe { (&(*self.0)).len() };
         let layout = Layout::from_size_align(size, 1).unwrap();
 
         // Should ideally use <*mut [T]>::as_mut_ptr(), but that is unstable.
