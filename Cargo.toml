@@ -15,7 +15,7 @@ default = ["deserialization"]
 deserialization = ["serde", "serde_json"]
 
 [dependencies]
-olm-sys = { git = "https://github.com/poljar/olm-sys" }
+olm-sys = { git = "https://github.com/poljar/olm-sys", rev = "fcd8f12352025df7fa666dd5be797dc97d1f3734" }
 getrandom = "0.2.0"
 zeroize = "1.1"
 serde = { version = "1.0", features = ["derive"], optional = true }
